@@ -69,7 +69,9 @@ h1, h2 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
 h1 { font-size: clamp(70px, 8.6vw, 158px); line-height: 1; letter-spacing: -.055em; }
 h1 em { font-weight: normal; }
 .intro p { font-size: clamp(17px, 1.5vw, 23px); margin: 24px 0 34px; }
-.intro a {
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.intro a, .hotel-button {
   width: fit-content;
   gap: 20px;
   padding: 14px 24px;
@@ -81,6 +83,80 @@ h1 em { font-weight: normal; }
 }
 .intro a span { font-size: 23px; line-height: 1; }
 .intro a:hover { background: #f3dfb2; }
+.hotel-button {
+  color: white;
+  background: #09263155;
+  border: 1px solid #fff;
+}
+.hotel-button:hover { background: #092631bf; }
+
+dialog {
+  color: #173a3b;
+  background: var(--paper);
+  border: 0;
+  border-radius: 22px;
+  width: min(490px, 92vw);
+  padding: clamp(22px, 5vw, 36px);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #092631a6; }
+dialog h2 { font-size: 34px; margin: 0 36px 22px 0; }
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+}
+dialog input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  font: inherit;
+  border: 1px solid #879e95;
+  border-radius: 10px;
+}
+#hint { font-size: 15px; margin: 12px 0 0; }
+#suggestions button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 4px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #b6bdb2;
+  font-size: 16px;
+}
+#suggestions button:hover, #suggestions button:focus-visible { background: #e8eee5; }
+#suggestions:not(:empty) { margin-top: 12px; }
+.selection {
+  padding: 22px 0;
+  border-bottom: 1px solid #b6bdb2;
+  overflow-wrap: anywhere;
+}
+.selection p { margin: 6px 0 12px; }
+.selection button {
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  margin-right: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+details[data-time]:not([hidden])::before {
+  content: attr(data-time);
+  display: block;
+  padding-top: 20px;
+  font-size: 15px;
+  color: #47665a;
+}
+details[data-time] summary { padding-top: 8px; }
 
 #routes {
   display: grid;
@@ -88,6 +164,7 @@ h1 em { font-weight: normal; }
   padding: clamp(44px, 5vw, 85px) var(--gutter);
 }
 h2 { font-size: clamp(44px, 4.5vw, 82px); line-height: 1.1; letter-spacing: -.04em; }
+#routes-title { scroll-margin-top: 24px; }
 .walks { border-top: 1px solid #b6bdb2; }
 details { border-bottom: 1px solid #b6bdb2; }
 summary {
@@ -117,6 +194,9 @@ details p { margin: 0 0 26px; max-width: 62ch; line-height: 1.65; }
   .intro { align-self: end; padding: 0 0 44px; }
   h1 { font-size: clamp(43px, 12.7vw, 76px); }
   .intro p { max-width: 28ch; margin: 18px 0 24px; }
+  .actions { gap: 10px; }
+  .intro a, .hotel-button { padding: 12px 16px; font-size: 15px; }
+  .intro a { gap: 10px; }
   summary { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   summary span { margin: 0; grid-row: 2; }
   summary::after { grid-area: 1 / 2 / 3; }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вдоль берега — прогулки по Бретани</title>
   <link rel="stylesheet" href="style.css">
+  <script src="hotel.js" defer></script>
 </head>
 <body>
   <main>
@@ -17,26 +18,44 @@
       <div class="intro">
         <h1 id="title">Вдоль <em>берега</em></h1>
         <p>Три пеших маршрута по побережью Бретани</p>
-        <a href="#routes">Выбрать маршрут <span aria-hidden="true">↓</span></a>
+        <div class="actions">
+          <a href="#routes">Выбрать маршрут <span aria-hidden="true">↓</span></a>
+          <button type="button" class="hotel-button" aria-haspopup="dialog" hidden>Указать отель</button>
+        </div>
       </div>
     </section>
     <section id="routes" aria-labelledby="routes-title">
-      <h2 id="routes-title">Маршруты</h2>
+      <h2 id="routes-title" tabindex="-1">Маршруты</h2>
       <div class="walks">
-        <details name="walk">
+        <div class="selection" hidden>
+          <strong id="hotel-name"></strong>
+          <p id="result" role="status"></p>
+          <button type="button" class="change">Изменить отель</button>
+          <button type="button" class="reset">Все маршруты</button>
+        </div>
+        <details name="walk" data-route="guirec">
           <summary>Берег розового гранита <span>3 км · 1 ч</span></summary>
           <p>От пляжа Сен-Гирек в Плуманаке иди по тропе вдоль бухты к маяку Мен-Рюз. На обратном пути остановись у розовых валунов, которые ветер и волны обточили до гладкости.</p>
         </details>
-        <details name="walk">
+        <details name="walk" data-route="raz">
           <summary>Мыс Ра <span>5 км · 1 ч 30 мин</span></summary>
           <p>От стоянки у мыса Ра пройди по тропе к смотровой площадке. Отсюда видны маяк Ла-Вьей и остров Сен. Вернись вдоль северного края мыса с видом на бухту Трепассе.</p>
         </details>
-        <details name="walk">
+        <details name="walk" data-route="frehel">
           <summary>От маяка до крепости <span>9 км · 3 ч</span></summary>
           <p>Начни у маяка на мысе Фреэль. Иди на восток по тропе над морем до крепости Ла-Латт. У стен крепости открывается вид на залив Сен-Мало. Возвращайся той же тропой.</p>
         </details>
       </div>
     </section>
   </main>
+  <dialog aria-labelledby="hotel-title">
+    <button class="close" type="button" aria-label="Закрыть">×</button>
+    <h2 id="hotel-title">Указать отель</h2>
+    <label for="hotel">Название или адрес отеля во Франции</label>
+    <input id="hotel" type="search" autocomplete="off" maxlength="150" autofocus
+           placeholder="Например, Hôtel Saint Guirec" aria-describedby="hint">
+    <p id="hint" role="status">Введите хотя бы 3 символа.</p>
+    <div id="suggestions"></div>
+  </dialog>
 </body>
 </html>
