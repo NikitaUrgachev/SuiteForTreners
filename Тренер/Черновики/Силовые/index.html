@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Персональные тренировки с тренером</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="booking.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="mark"></span>Личный тренер</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#process">Как проходят занятия</a>
+        <a href="#questions">Вопросы</a>
+      </nav>
+      <button class="outline" data-book>Записаться <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Персональные<br><em>тренировки</em></h1>
+        <p>Помогу освоить технику упражнений, стать сильнее и подобрать нагрузку под твой уровень.</p>
+        <a class="action" href="#services">Выбрать формат <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="wrap section" id="services">
+      <h2>Услуги</h2>
+      <div class="cards">
+        <article>
+          <img src="assets/gym.jpg" alt="">
+          <h3>Тренировка в зале</h3>
+          <p>Разберём технику у тренажёров и подберём рабочий вес для каждого упражнения.</p>
+          <button data-book="gym" aria-label="Записаться на тренировку в зале">Записаться <span aria-hidden="true">↗</span></button>
+        </article>
+        <article>
+          <img src="assets/online.jpg" alt="">
+          <h3>Онлайн-тренировка</h3>
+          <p>Занимаемся по видеосвязи. Я показываю движения и поправляю технику по ходу занятия.</p>
+          <button data-book="online" aria-label="Записаться на онлайн-тренировку">Записаться <span aria-hidden="true">↗</span></button>
+        </article>
+        <article>
+          <img src="assets/plan.jpg" alt="">
+          <h3>План тренировок</h3>
+          <p>Составлю программу для самостоятельных занятий с упражнениями, подходами и повторениями.</p>
+          <button data-book="plan" aria-label="Заказать план тренировок">Заказать <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+    </section>
+    <section id="process">
+      <div class="wrap section split">
+        <h2>Как проходят<br> занятия</h2>
+        <div>
+          <h3>Обсуждаем цель</h3>
+          <p>Расскажи, чего хочешь добиться, как часто можешь заниматься и какой у тебя опыт.</p>
+          <h3>Пробуем упражнения</h3>
+          <p>Начнём с разминки. Затем я покажу движения и помогу подобрать темп, в котором тебе удобно работать.</p>
+          <h3>Следим за прогрессом</h3>
+          <p>После занятия запишем, сколько повторений ты сделал и с каким весом. По этим записям скорректируем нагрузку.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section split" id="questions">
+      <h2>Вопросы</h2>
+      <div>
+        <details>
+          <summary>Можно начать с нуля?</summary>
+          <p>Да. На первом занятии разберём базовые движения и попробуем упражнения с собственным весом.</p>
+        </details>
+        <details>
+          <summary>Что нужно для занятия дома?</summary>
+          <p>Освободи место для движений и поставь телефон или ноутбук так, чтобы в кадре было видно тебя в полный рост. Если есть коврик или гантели, скажи об этом заранее.</p>
+        </details>
+        <details>
+          <summary>Как выбрать формат?</summary>
+          <p>Если тебе важна помощь с тренажёрами, выбирай зал. Для занятий дома подойдёт видеосвязь. Если уже уверенно выполняешь упражнения, можно начать с плана.</p>
+        </details>
+        <button class="action" data-book>Записаться <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><span class="mark"></span>Личный тренер</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+  <dialog aria-labelledby="booking-title">
+    <button class="close" aria-label="Закрыть">×</button>
+    <h3 id="booking-title">Запись на тренировку</h3>
+    <p>Подготовь сообщение и отправь его тренеру в мессенджере.</p>
+    <form>
+      <label>Формат
+        <select id="format">
+          <option value="">Помогите выбрать</option>
+          <option value="gym">Тренировка в зале</option>
+          <option value="online">Онлайн-тренировка</option>
+          <option value="plan">План тренировок</option>
+        </select>
+      </label>
+      <label>Твоя цель
+        <input id="goal" maxlength="160" placeholder="Например, стать сильнее">
+      </label>
+      <button class="action" type="submit">Подготовить сообщение</button>
+    </form>
+    <div id="message" hidden>
+      <label>Сообщение<textarea rows="5"></textarea></label>
+      <button class="action" id="copy">Скопировать</button>
+      <button id="edit">Изменить</button>
+      <p role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>
